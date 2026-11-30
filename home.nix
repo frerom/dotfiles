@@ -22,6 +22,7 @@
 	lolcat
 	discord
         claude-code
+	gh
 	vim
   ];
 

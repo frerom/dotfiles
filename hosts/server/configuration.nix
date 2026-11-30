@@ -284,7 +284,7 @@ in
   # session to a detached daemon systemd couldn't see, so when that daemon
   # died the unit still showed "active (exited)" and nothing restarted it.)
   systemd.services.claude-remote-control = {
-    description = "Claude Code Remote Control for Dotfiles Editing";
+    description = "Claude Code Remote Control (home dir: dotfiles and all repos)";
     documentation = [ "https://code.claude.com/docs" ];
 
     after = [ "network-online.target" ];
@@ -298,9 +298,11 @@ in
       Type = "simple";
       User = "frerom";
       Group = "users";
-      WorkingDirectory = "/etc/nixos";
+      # Sessions start in $HOME, which holds every repo (~/dotfiles links to
+      # /etc/nixos; one repo per project, e.g. ~/recipes). See ~/CLAUDE.md.
+      WorkingDirectory = "/home/frerom";
 
-      ExecStart = "${pkgs.claude-code}/bin/claude remote-control --spawn=same-dir --name 'Dotfiles Server'";
+      ExecStart = "${pkgs.claude-code}/bin/claude remote-control --spawn=same-dir --name 'Server'";
 
       Restart = "always";
       RestartSec = 10;
