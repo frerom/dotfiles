@@ -18,6 +18,7 @@ let
     jellyfin = 8096;
     grafana = 3000;  # Grafana, see network-monitor.nix
     music = 4533;    # Navidrome
+    lists = 8085;    # Checklists, ~/lists (services.lists below)
   };
 in
 {
@@ -89,6 +90,13 @@ in
       Port = 4533;
       MusicFolder = "/mnt/media/music";
     };
+  };
+
+  # Checklists at https://lists.frerom.se (nginx -> 8085), from the `lists`
+  # flake input (~/lists). SQLite database in /var/lib/lists.
+  services.lists = {
+    enable = true;
+    port = proxiedServices.lists;
   };
 
   # Remote access: the server advertises its own LAN IP to the tailnet, so

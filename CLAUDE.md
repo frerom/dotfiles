@@ -19,8 +19,9 @@ sudo nixos-rebuild switch --flake .#thinkpad
 # For office host
 sudo nixos-rebuild switch --flake .#office
 
-# For server host (headless)
-sudo nixos-rebuild switch --flake .#server
+# For server host (headless). Run as frerom with --sudo, not via sudo: the
+# private `lists` input (git+ssh) is fetched with frerom's SSH key.
+nixos-rebuild switch --flake .#server --sudo
 ```
 
 ### Build Installer ISO
@@ -174,6 +175,7 @@ flake.nix
   - Jellyfin media server at https://jellyfin.frerom.se (nginx → 8096, port 8096 not exposed)
   - Grafana network monitor at https://grafana.frerom.se
   - Navidrome music server at https://music.frerom.se (nginx → 4533, localhost only), library `/mnt/media/music`
+  - Lists (Keep-style checklists) at https://lists.frerom.se (nginx -> 8085, localhost only): `services.lists` from the private flake input `lists` (`git+ssh://git@github.com/frerom/lists`, code in ~/lists). SQLite DB in `/var/lib/lists`. Deploy a new version: `nix flake update lists`, then rebuild
   - Anytype self-hosted sync network (`hosts/server/anytype.nix`): any-sync-bundle all-in-one podman container (all any-sync services + embedded MongoDB/Redis), pinned version. Clients connect directly on TCP 33010 / UDP 33020 (not via nginx), advertised as `notes.frerom.se` and 192.168.50.100. Apps import `https://notes.frerom.se/client-config.yml` or `smb://files.frerom.se/anytype/client-config.yml` (read-only share; copied from the state dir by a path unit). State incl. network private keys in `/var/lib/any-sync-bundle` (root-only); back up only after a clean stop
   - TLS: Let's Encrypt wildcard `*.frerom.se` via DNS-01 (Loopia API, creds in `/var/lib/secrets/loopia.env`); public wildcard `*.frerom.se` A record at Loopia → 192.168.50.100 (apex/www still parked), so new services in `proxiedServices` need no DNS edits
   - Tailscale: server advertises subnet route `192.168.50.100/32`, so the `*.frerom.se` services work remotely from tailnet devices (same URLs/cert)

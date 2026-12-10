@@ -5,13 +5,19 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Keep-style checklists at lists.frerom.se (private repo ~/lists), fetched
+    # with frerom's SSH key, so rebuild as frerom: nixos-rebuild ... --sudo
+    # Deploy a new version with: nix flake update lists
+    lists.url = "git+ssh://git@github.com/frerom/lists";
+    lists.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager }:
+  outputs = { self, nixpkgs, home-manager, lists }:
   let
     system = "x86_64-linux";
 
-    mkHost = hostName: nixpkgs.lib.nixosSystem {
+    mkHost = hostName: extraModules: nixpkgs.lib.nixosSystem {
       inherit system;
       modules = [
         ./hosts/${hostName}/configuration.nix
@@ -22,7 +28,7 @@
           home-manager.useUserPackages = true;
           home-manager.users.frerom = ./home.nix;
         }
-      ];
+      ] ++ extraModules;
     };
 
     linux-config = home-manager.lib.homeManagerConfiguration {
@@ -32,9 +38,9 @@
   in
   {
     nixosConfigurations = {
-      office   = mkHost "office";
-      thinkpad = mkHost "thinkpad";
-      server   = mkHost "server";
+      office   = mkHost "office" [ ];
+      thinkpad = mkHost "thinkpad" [ ];
+      server   = mkHost "server" [ lists.nixosModules.default ];
 
       # Custom installer ISO with SSH auto-enabled
       installer = nixpkgs.lib.nixosSystem {

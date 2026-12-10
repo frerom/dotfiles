@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "lists": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796888763,
+        "narHash": "sha256-RG3DbVsl9FgOHxiGIKjO6Rm6J3wJT4+jGkLpt71PjJ8=",
+        "ref": "refs/heads/main",
+        "rev": "dba32176d57b172b429e9b76b7e4a9934d625400",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/frerom/lists"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/frerom/lists"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795234589,
@@ -39,6 +59,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "lists": "lists",
         "nixpkgs": "nixpkgs"
       }
     }
