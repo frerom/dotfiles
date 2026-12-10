@@ -19,6 +19,7 @@ let
     grafana = 3000;  # Grafana, see network-monitor.nix
     music = 4533;    # Navidrome
     lists = 8085;    # Checklists, ~/lists (services.lists below)
+    lists-proton = 8086;  # Checklists in Proton Drive (services.lists-proton below)
   };
 in
 {
@@ -97,6 +98,14 @@ in
   services.lists = {
     enable = true;
     port = proxiedServices.lists;
+  };
+
+  # Experimental: checklists stored in Proton Drive, sign in with Proton, at
+  # https://lists-proton.frerom.se (nginx -> 8086), from the `lists-proton`
+  # flake input (branch proton of ~/lists). State in /var/lib/lists-proton.
+  services.lists-proton = {
+    enable = true;
+    port = proxiedServices.lists-proton;
   };
 
   # Remote access: the server advertises its own LAN IP to the tailnet, so

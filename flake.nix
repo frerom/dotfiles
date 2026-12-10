@@ -11,9 +11,14 @@
     # Deploy a new version with: nix flake update lists
     lists.url = "git+ssh://git@github.com/frerom/lists";
     lists.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Experimental: lists stored in Proton Drive, at lists-proton.frerom.se
+    # (branch proton of ~/lists). Deploy with: nix flake update lists-proton
+    lists-proton.url = "git+ssh://git@github.com/frerom/lists?ref=proton";
+    lists-proton.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, lists }:
+  outputs = { self, nixpkgs, home-manager, lists, lists-proton }:
   let
     system = "x86_64-linux";
 
@@ -40,7 +45,7 @@
     nixosConfigurations = {
       office   = mkHost "office" [ ];
       thinkpad = mkHost "thinkpad" [ ];
-      server   = mkHost "server" [ lists.nixosModules.default ];
+      server   = mkHost "server" [ lists.nixosModules.default lists-proton.nixosModules.proton ];
 
       # Custom installer ISO with SSH auto-enabled
       installer = nixpkgs.lib.nixosSystem {
