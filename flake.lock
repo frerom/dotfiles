@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796943854,
-        "narHash": "sha256-HytbWUZcRI1uAlt0QkH+oxZ/VkVKobNkNe+M2yTLWQg=",
+        "lastModified": 1796944654,
+        "narHash": "sha256-1lTGJnUd5a2spv5ja9rZEScjWC8DaoxY44vhbGfAJ5I=",
         "ref": "refs/heads/main",
-        "rev": "a18310ed06e0d3caf3f1095f10588d619b4f5043",
-        "revCount": 32,
+        "rev": "d9a25195e0733b957045fdc9ca861518dc513d70",
+        "revCount": 33,
         "type": "git",
         "url": "ssh://git@github.com/frerom/lists"
       },
