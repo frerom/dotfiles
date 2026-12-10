@@ -18,8 +18,7 @@ let
     jellyfin = 8096;
     grafana = 3000;  # Grafana, see network-monitor.nix
     music = 4533;    # Navidrome
-    lists = 8085;    # Checklists, ~/lists (services.lists below)
-    lists-proton = 8086;  # Checklists in Proton Drive (services.lists-proton below)
+    lists-proton = 8086;  # Checklists in Proton Drive, ~/lists (services.lists-proton below)
   };
 in
 {
@@ -93,16 +92,10 @@ in
     };
   };
 
-  # Checklists at https://lists.frerom.se (nginx -> 8085), from the `lists`
-  # flake input (~/lists). SQLite database in /var/lib/lists.
-  services.lists = {
-    enable = true;
-    port = proxiedServices.lists;
-  };
-
-  # Experimental: checklists stored in Proton Drive, sign in with Proton, at
-  # https://lists-proton.frerom.se (nginx -> 8086), from the `lists-proton`
-  # flake input (branch proton of ~/lists). State in /var/lib/lists-proton.
+  # Checklists stored in Proton Drive, sign in with Proton, at
+  # https://lists-proton.frerom.se (nginx -> 8086), from the `lists` flake input
+  # (~/lists). State in /var/lib/lists-proton. (The old lists.frerom.se was
+  # decommissioned; its database is still in /var/lib/private/lists.)
   services.lists-proton = {
     enable = true;
     port = proxiedServices.lists-proton;
